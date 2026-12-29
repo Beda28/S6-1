@@ -34,3 +34,13 @@ def load(filename):
         pixels = np.frombuffer(f.read(), dtype=np.uint8)
 
     return pixels.reshape(count, rows, cols)
+
+def label(filename):
+    with gzip.open(DATA / filename, "rb") as f:
+        magic, count = struct.unpack(">II", f.read(8))
+
+        if magic != 2049: raise ValueError("MNIST 정답 파일이 아닙니다.")
+        y = np.frombuffer(f.read(), dtype=np.uint8)
+
+    if len(y) != count: raise ValueError("헤더와 실제 정답 개수가 다릅니다.")
+    return y
