@@ -1,0 +1,10 @@
+import numpy as np
+
+class Linear:
+    def __init__(self, n_in, n_out, seed=None):
+        rng = np.random.default_rng(seed)
+        self.w = rng.standard_normal((n_in, n_out)).astype(np.float32)
+        self.b = np.zeros(n_out, dtype=np.float32)
+
+    def forward(self, x):
+        return x @ self.w + self.b
