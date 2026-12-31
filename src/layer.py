@@ -8,3 +8,9 @@ class Linear:
 
     def forward(self, x):
         return x @ self.w + self.b
+
+class Softmax:
+    def forward(self, x):
+        z = x - x.max(axis=1, keepdims=True)
+        e = np.exp(z)
+        return e / e.sum(axis=1, keepdims = True)
