@@ -3,6 +3,7 @@ from src.view  import show
 from src.prep  import prep
 from src.layer import Linear, Softmax
 from src.train import train
+from src.eval  import score
 
 def main():
     down()
@@ -13,10 +14,16 @@ def main():
 
     layer = Linear(784, 10, seed=42)
 
-    i    = 76
-    train(layer, x[i:i + 1], labels[i:i + 1])
+    train(layer, x, labels, epochs=15, lr=0.05)
 
-    show(images[i], labels[i])
+    tx = prep(load("t10k-images-idx3-ubyte.gz"))
+    ty = label("t10k-labels-idx1-ubyte.gz")
+
+    loss, acc = score(layer, tx, ty)
+    print(f"테스트 | 손실 {loss:.4f} | 정확도 {acc:.1%}")
+
+    # i    = 120
+    # show(images[i], labels[i])
 
 if __name__ == "__main__":
     main()
