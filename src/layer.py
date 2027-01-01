@@ -7,7 +7,12 @@ class Linear:
         self.b = np.zeros(n_out, dtype=np.float32)
 
     def forward(self, x):
+        self.x = x
         return x @ self.w + self.b
+
+    def backward(self, g):
+        self.dw = self.x.T @ g
+        self.db = g.sum(axis=0)
 
 class Softmax:
     def forward(self, x):
